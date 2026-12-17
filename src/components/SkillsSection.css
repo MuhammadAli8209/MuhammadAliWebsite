@@ -1,0 +1,111 @@
+.skills-filter-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.skills-section {
+    position: absolute;
+    width: 100vw;
+    height: var(--app-h);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    z-index: auto;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+    visibility: hidden;
+}
+
+.reveal-container {
+    position: relative;
+    height: var(--app-h);
+    width: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.skills-background {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    transform: translateX(-50%);
+    object-fit: cover;
+}
+
+.reveal-text {
+    position: absolute;
+    font-family: 'CustomFont', sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 3rem;
+    z-index: 300;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.skill-icon-container {
+    position: absolute;
+    transition: transform 0.5s;
+    z-index: 200;
+}
+
+.skill-icon {
+    position: relative;
+    font-size: 3rem;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.skill-icon:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.skills-section .tooltip {
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #ffffff;
+    padding: 5px;
+    border-radius: 5px;
+    text-align: center;
+    /* wrap long descriptions instead of running off-screen */
+    width: max-content;
+    max-width: min(260px, 60vw);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+    z-index: 300;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.skills-section .tooltip h4 { margin: 0; font-size: 1rem; }
+.skills-section .tooltip p { margin: 0; font-size: 0.75rem; }
+
+.skills-section .tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
+}
+
+/* icons near the screen edges: anchor the tooltip to the icon, not its centre */
+.align-left .tooltip { left: 0; transform: none; }
+.align-left .tooltip::after { left: 24px; }
+.align-right .tooltip { left: auto; right: 0; transform: none; }
+.align-right .tooltip::after { left: auto; right: 24px; margin-left: 0; margin-right: -5px; }

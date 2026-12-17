@@ -1,0 +1,28 @@
+.parallax-container {
+    position: absolute;
+    height: var(--app-h);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.slide {
+    display: block;
+    position: absolute;
+    top: calc(var(--vh) * 10);
+    left: 80vw;
+    height: 50px !important;
+    width: 50px !important;
+    background: none;
+    color: white;
+}
+.slide.two {
+    top: calc(var(--vh) * 60);
+    left: 70vw;
+}
+.slide.three {
+    top: calc(var(--vh) * 30);
+    left: 10vw;
+}
